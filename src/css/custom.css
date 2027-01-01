@@ -1,0 +1,766 @@
+/*
+ * Seidar docs theme. Dark only. Tokens first; component tweaks stay small so the
+ * stock Docusaurus layout (sidebar drawer, TOC collapse, scrolling tables) keeps working on mobile.
+ */
+
+:root {
+  --seidar-blue: #346cff;
+  --seidar-blue-soft: #6f97ff;
+  --seidar-cyan: #8de8ff;
+  --seidar-bg: #0b0b0f;
+  --seidar-surface: #141418;
+  --seidar-surface-2: #1b1b21;
+  --seidar-line: rgba(255, 255, 255, 0.08);
+  --seidar-line-strong: rgba(255, 255, 255, 0.14);
+  --seidar-text: #e8e8ec;
+  --seidar-muted: #a3a3ad;
+
+  --ifm-color-primary: #6f97ff;
+  --ifm-color-primary-dark: #5584ff;
+  --ifm-color-primary-darker: #4878ff;
+  --ifm-color-primary-darkest: #346cff;
+  --ifm-color-primary-light: #89aaff;
+  --ifm-color-primary-lighter: #96b4ff;
+  --ifm-color-primary-lightest: #bccfff;
+
+  --ifm-font-family-base: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ifm-heading-font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ifm-font-family-monospace: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ifm-font-size-base: 16px;
+  --ifm-line-height-base: 1.7;
+  --ifm-heading-font-weight: 600;
+  --ifm-code-font-size: 0.8125rem;
+  --ifm-pre-line-height: 1.428571;
+
+  --ifm-background-color: var(--seidar-bg);
+  --ifm-background-surface-color: var(--seidar-bg);
+  --ifm-font-color-base: var(--seidar-text);
+  --ifm-heading-color: #ffffff;
+  --ifm-link-color: var(--seidar-blue-soft);
+  --ifm-link-hover-color: #a9c0ff;
+  --ifm-color-emphasis-300: var(--seidar-line-strong);
+  --ifm-toc-border-color: var(--seidar-line);
+  --ifm-hr-border-color: var(--seidar-line);
+  --ifm-table-border-color: var(--seidar-line-strong);
+  --ifm-table-stripe-background: rgba(255, 255, 255, 0.02);
+  --ifm-table-head-background: var(--seidar-surface-2);
+  --ifm-code-background: rgba(255, 255, 255, 0.07);
+  --ifm-global-radius: 10px;
+  --ifm-hover-overlay: rgba(255, 255, 255, 0.05);
+
+  --ifm-navbar-height: 56px;
+  --ifm-navbar-background-color: rgba(11, 11, 15, 0.85);
+  --ifm-navbar-link-color: var(--seidar-muted);
+  --ifm-navbar-link-hover-color: #ffffff;
+  --ifm-menu-color: var(--seidar-muted);
+  --ifm-menu-color-active: #ffffff;
+  --ifm-menu-color-background-active: rgba(52, 108, 255, 0.16);
+  --ifm-menu-color-background-hover: rgba(255, 255, 255, 0.05);
+
+  --docusaurus-highlighted-code-line-bg: rgba(52, 108, 255, 0.18);
+
+  --search-local-modal-background: var(--seidar-surface);
+  --search-local-hit-background: var(--seidar-surface-2);
+  --search-local-hit-color: var(--seidar-text);
+  --search-local-muted-color: var(--seidar-muted);
+  --search-local-highlight-color: var(--seidar-blue-soft);
+  --search-local-hit-active-color: #ffffff;
+  --search-local-input-active-border-color: var(--seidar-blue);
+}
+
+/* Theme token declared later in the Docusaurus bundle: raise specificity to win the cascade. */
+:root:root {
+  --doc-sidebar-width: 270px;
+}
+
+html,
+body {
+  background: var(--seidar-bg);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Navbar. The blur lives on a pseudo-element: backdrop-filter on .navbar itself would make it the
+   containing block for the fixed mobile drawer and clip the drawer to the navbar's height. */
+.navbar {
+  border-bottom: 1px solid var(--seidar-line);
+  box-shadow: none;
+}
+
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  pointer-events: none;
+}
+
+.navbar__brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Tab-icon mark: square transparent PNG, centered against the wordmark. */
+.navbar__logo {
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin-right: 0.5rem;
+  object-fit: contain;
+}
+
+.navbar__title {
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.navbar__link {
+  font-weight: 500;
+}
+
+.navbar__link--active {
+  color: #ffffff;
+}
+
+/* Navbar search: centered between the brand and Launch App on desktop, compact icon after the menu toggle on mobile. */
+.navbar__inner {
+  position: relative;
+}
+
+.navbar__items--right > div:has(> .navbar__search) > .navbar__search {
+  margin-left: 0;
+}
+
+.navbar__search .navbar__search-input {
+  height: 34px;
+  border: 1px solid var(--seidar-line);
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--seidar-text);
+  font-size: 0.88rem;
+  transition: border-color 150ms ease, background-color 150ms ease, width 150ms ease;
+}
+
+@media (min-width: 997px) {
+  .navbar__items--right > div:has(> .navbar__search) {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    padding: 0;
+  }
+
+  .navbar__items--right .navbar__search .navbar__search-input {
+    width: min(20rem, calc(100vw - 4rem));
+    height: 36px;
+    padding: 0 3.1rem 0 2.25rem;
+    border-color: rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.015);
+    font-size: 0.8125rem;
+  }
+
+  .navbar__search [class*='searchIcon'] {
+    left: 0.75rem;
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .navbar__search [class*='searchHintContainer'] {
+    right: 0.875rem;
+    gap: 0.25rem;
+  }
+
+  .navbar__search [class*='searchHint']:not([class*='searchHintContainer']) {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--seidar-muted);
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .navbar__inner .navbar__items--right .navbar__search [class*='dropdownMenu'] {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 996px) {
+  .navbar__items--right > div:has(> .navbar__search) {
+    position: absolute;
+    left: calc(var(--ifm-navbar-padding-horizontal) + 2.5rem);
+    right: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0;
+  }
+
+  .navbar__inner .navbar__items--right .navbar__search [class*='dropdownMenu'] {
+    left: -2.5rem !important;
+    right: auto !important;
+    transform: none;
+  }
+}
+
+.navbar__search .navbar__search-input::placeholder {
+  color: var(--seidar-muted);
+}
+
+.navbar__search .navbar__search-input:hover {
+  border-color: var(--seidar-line-strong);
+}
+
+.navbar__search .navbar__search-input:focus {
+  outline: none;
+  border-color: rgba(52, 108, 255, 0.7);
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.navbar-launch {
+  margin-left: 0.5rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  background: var(--seidar-blue);
+  color: #ffffff !important;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.navbar-launch:hover {
+  background: #4a7cff;
+}
+
+/* Hide the external-link icon on the pill button */
+.navbar-launch svg {
+  display: none;
+}
+
+/* Sidebar */
+.theme-doc-sidebar-container {
+  border-right: 1px solid var(--seidar-line) !important;
+}
+
+/* Sidebar scrollbar: invisible until the pointer is inside the sidebar, then a slim rounded thumb. */
+.theme-doc-sidebar-container .menu {
+  padding-top: 1.5rem;
+  overflow-y: auto;
+  scrollbar-gutter: auto;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.theme-doc-sidebar-container:hover .menu {
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.theme-doc-sidebar-container .menu::-webkit-scrollbar {
+  width: 8px;
+}
+
+.theme-doc-sidebar-container .menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.theme-doc-sidebar-container .menu::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.theme-doc-sidebar-container:hover .menu::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  background-clip: padding-box;
+}
+
+.theme-doc-sidebar-container .menu::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+  background-clip: padding-box;
+}
+
+.menu {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.menu__link {
+  border-radius: 8px;
+  line-height: 1.428571;
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  font-weight: 400;
+}
+
+.theme-doc-sidebar-container .menu__link--sublist {
+  color: var(--seidar-text);
+  font-weight: 400;
+}
+
+.menu__list-item-collapsible .menu__link--sublist {
+  color: #ffffff;
+}
+
+.theme-doc-sidebar-container .menu__link--sublist-caret::after {
+  flex-shrink: 0;
+  width: 16px;
+  min-width: 0;
+  height: 16px;
+  margin-left: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a3a3ad' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    center / 16px 16px no-repeat;
+  transform: none;
+  transition: transform 0.2s linear;
+}
+
+.theme-doc-sidebar-container .menu__list-item--collapsed .menu__link--sublist-caret::after {
+  transform: rotate(-90deg);
+}
+
+/* Content. Type scale follows the public docs reference. */
+.markdown {
+  line-height: 1.75;
+}
+
+.markdown h1,
+.markdown h1:first-child {
+  font-size: 1.75rem;
+  line-height: 1.5;
+  letter-spacing: normal;
+  margin-bottom: 1rem;
+}
+
+.markdown h2 {
+  font-size: 1.5rem;
+  line-height: 1.333333;
+  letter-spacing: normal;
+  margin: 3rem 0 1.5rem;
+}
+
+.markdown h3 {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  letter-spacing: normal;
+  margin: 2rem 0 0.75rem;
+}
+
+.markdown p {
+  margin: 20px 0;
+}
+
+.markdown p:first-child {
+  margin-top: 0;
+}
+
+.markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown ul,
+.markdown ol {
+  margin: 20px 0;
+  padding-left: 16px;
+}
+
+.markdown li {
+  margin: 8px 0;
+}
+
+.markdown p,
+.markdown li {
+  color: #d4d4da;
+}
+
+.markdown strong {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.markdown p a,
+.markdown li a,
+.markdown td a,
+.markdown th a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3.5px;
+}
+
+/* Tables stay horizontally scrollable on phones; never a vertical scrollbar */
+.markdown table {
+  font-size: 0.86rem;
+  line-height: 1.7142857;
+  border-radius: 8px;
+  overflow-y: hidden;
+}
+
+.markdown table th,
+.markdown table td {
+  padding: 10px;
+}
+
+.markdown table th {
+  text-align: left;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.markdown :not(pre) > code {
+  padding: 3px;
+  border: 1px solid var(--seidar-line-strong);
+  border-radius: 5px;
+  line-height: 1.7142857;
+}
+
+.markdown img {
+  border-radius: 12px;
+}
+
+.markdown p.lead {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  margin: 0 0 2rem;
+  color: var(--seidar-muted) !important;
+}
+
+/* Right-hand "On this page" table of contents: tree rail + active marker. */
+@media (min-width: 997px) {
+  .theme-doc-toc-desktop {
+    --toc-rail: rgba(255, 255, 255, 0.09);
+    --toc-active: var(--seidar-blue-soft);
+  }
+
+  .theme-doc-toc-desktop::before {
+    content: 'On this page';
+    display: block;
+    height: 22px;
+    margin-bottom: 5px;
+    padding-left: 21px;
+    line-height: 24px;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--seidar-muted);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16' viewBox='0 0 20 16' fill='none' stroke='%23a3a3ad' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1h18M1 8h12M1 15h14'/%3E%3C/svg%3E")
+      left calc(50% + 1px) / 13.8px 10.667px no-repeat;
+  }
+
+  .theme-doc-toc-desktop .table-of-contents {
+    --ifm-toc-padding-horizontal: 0;
+    --ifm-toc-padding-vertical: 0;
+    position: relative;
+    margin: 0;
+    padding: 0;
+    border-left: 0;
+    list-style: none;
+    font-size: 0.91rem;
+    line-height: 20px;
+  }
+
+  .theme-doc-toc-desktop .table-of-contents ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .theme-doc-toc-desktop .table-of-contents li {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Rounded S-curve connector when the heading depth changes at a row boundary. */
+  .theme-doc-toc-desktop .table-of-contents li[data-toc-curve]::before {
+    content: '';
+    position: absolute;
+    left: var(--toc-curve-left);
+    top: -5.333px;
+    width: var(--toc-curve-width);
+    height: 12px;
+    background: var(--toc-curve) center / 100% 100% no-repeat;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .theme-doc-toc-desktop .table-of-contents__link {
+    position: relative;
+    display: block;
+    margin: 0;
+    padding: 6.5px 0 5.5px var(--toc-pad, 20px);
+    color: var(--seidar-muted);
+    font-weight: 400;
+    line-height: 20px;
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  /* The single guide rail follows each row's indentation. */
+  .theme-doc-toc-desktop .table-of-contents__link::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--toc-x, 8px) - 1.5px);
+    top: var(--toc-trim-top, 0px);
+    bottom: var(--toc-trim-bottom, 0px);
+    /* A wider box with a centered 1px gradient layer stays subpixel-smooth
+       at fractional DPRs, matching the active marker; a solid 1px box gets
+       snapped to device pixels. */
+    width: 4px;
+    background: linear-gradient(var(--toc-rail), var(--toc-rail)) 50% 0 / 1px 100% no-repeat;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .theme-doc-toc-desktop .table-of-contents li[data-toc-first] > .table-of-contents__link::before {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 6.8px,
+      rgba(0, 0, 0, 0.8) 7px,
+      #000 10px
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 6.8px,
+      rgba(0, 0, 0, 0.8) 7px,
+      #000 10px
+    );
+  }
+
+  .theme-doc-toc-desktop .table-of-contents li[data-toc-last] > .table-of-contents__link::before {
+    -webkit-mask-image: linear-gradient(
+      to top,
+      transparent 0,
+      transparent 4.67px,
+      rgba(0, 0, 0, 0.8) 5px,
+      #000 8.6px
+    );
+    mask-image: linear-gradient(
+      to top,
+      transparent 0,
+      transparent 4.67px,
+      rgba(0, 0, 0, 0.8) 5px,
+      #000 8.6px
+    );
+  }
+
+  .theme-doc-toc-desktop .table-of-contents__link:hover,
+  .theme-doc-toc-desktop .table-of-contents__link:hover code {
+    color: #ffffff;
+  }
+
+  .theme-doc-toc-desktop .table-of-contents__link--active,
+  .theme-doc-toc-desktop .table-of-contents__link--active:hover {
+    color: var(--toc-active);
+  }
+
+  /* Active marker: a blue segment on the rail ending in a dot. It is a single
+     element on the list, positioned with CSS variables by Tree.tsx, so it can
+     glide between rows (including across indent levels) instead of jumping. */
+  .theme-doc-toc-desktop .table-of-contents::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 22px;
+    background:
+      radial-gradient(circle at 50% calc(100% - 2px), var(--toc-active) 0 1.9px, transparent 2.1px) 0 0 / 4px 100% no-repeat,
+      linear-gradient(var(--toc-active), var(--toc-active)) 50% 0 / 1px 20px no-repeat;
+    opacity: 0;
+    transform: translate3d(var(--toc-marker-x, 0px), var(--toc-marker-y, 0px), 0);
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 160ms ease;
+    will-change: transform;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .theme-doc-toc-desktop .table-of-contents[data-toc-marker-visible]::after {
+    opacity: 1;
+  }
+
+  .theme-doc-toc-desktop .table-of-contents[data-toc-marker-snap]::after {
+    transition: none;
+  }
+}
+
+/* Breadcrumbs */
+.breadcrumbs__link {
+  color: var(--seidar-muted);
+  font-size: 0.85rem;
+}
+
+.breadcrumbs__item--active .breadcrumbs__link {
+  color: var(--seidar-blue-soft);
+  background: rgba(52, 108, 255, 0.12);
+}
+
+/* Admonitions: flat panels with a coloured edge */
+.theme-admonition {
+  border: 1px solid var(--seidar-line);
+  border-left: 3px solid var(--ifm-alert-border-color);
+  background: var(--seidar-surface);
+  border-radius: 10px;
+}
+
+.theme-admonition .admonition-heading {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+
+.alert--info {
+  --ifm-alert-border-color: var(--seidar-blue);
+}
+
+/* Cards (index + protocols) */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.card-grid a {
+  display: block;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--seidar-line);
+  border-radius: 12px;
+  background: var(--seidar-surface);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.card-grid a:hover {
+  border-color: rgba(52, 108, 255, 0.6);
+  background: var(--seidar-surface-2);
+}
+
+.card-grid strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #ffffff;
+}
+
+.card-grid span {
+  display: block;
+  color: var(--seidar-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.protocol-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.protocol-grid a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--seidar-line);
+  border-radius: 12px;
+  background: var(--seidar-surface);
+  color: #ffffff;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.protocol-grid a:hover {
+  border-color: rgba(52, 108, 255, 0.6);
+}
+
+.protocol-grid img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Pager */
+.pagination-nav__link {
+  border-color: var(--seidar-line);
+  background: var(--seidar-surface);
+}
+
+.pagination-nav__link:hover {
+  border-color: rgba(52, 108, 255, 0.6);
+}
+
+.pagination-nav__sublabel {
+  color: var(--seidar-muted);
+}
+
+.pagination-nav__label {
+  color: #ffffff;
+}
+
+/* Mobile */
+@media (max-width: 996px) {
+  /* In the drawer the Launch App item is a menu link: keep it a pill, full width */
+  .menu__link.navbar-launch {
+    margin: 0.75rem 0 0;
+    justify-content: center;
+  }
+
+  .markdown h2 {
+    margin-top: 2.25rem;
+  }
+
+  /* Hamburger on the left, logo + wordmark at the right end */
+  .navbar__items:not(.navbar__items--right) {
+    flex: 1;
+  }
+
+  .navbar__items:not(.navbar__items--right) > .navbar__brand {
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  .navbar__toggle {
+    margin-right: 0;
+  }
+
+  /* The drawer: full height, opaque, above the page and its backdrop */
+  .navbar-sidebar {
+    width: min(20rem, 85vw);
+    background: var(--seidar-bg);
+    border-right: 1px solid var(--seidar-line);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+  }
+
+  .navbar-sidebar__backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+  }
+
+  .navbar-sidebar__brand {
+    border-bottom: 1px solid var(--seidar-line);
+  }
+
+  .navbar-sidebar .menu {
+    padding: 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .navbar-sidebar .menu__link {
+    padding: 0.55rem 0.75rem;
+  }
+}

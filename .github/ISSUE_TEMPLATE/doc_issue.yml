@@ -1,0 +1,17 @@
+name: Documentation Issue
+description: Report missing, outdated, or unclear documentation
+labels: ["documentation"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page URL or File Path
+      placeholder: docs/features/earn/vaults.md
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should be improved?
+    validations:
+      required: true
